@@ -57,12 +57,20 @@ def find_player(players, name):
 
 def rank_fast(players, name):
     """Tìm hạng trong O(n), không sắp xếp."""
-    target = find_player(players, name)
+    target_name = name.strip().casefold()
+    target = None
+    target_index = -1
+
+    for index, player in enumerate(players):
+        if player[0].casefold() == target_name:
+            target = player
+            target_index = index
+            break
+
     if target is None:
         return None
 
     target_score = target[1]
-    target_index = players.index(target)
     rank = 1
 
     for index, player in enumerate(players):

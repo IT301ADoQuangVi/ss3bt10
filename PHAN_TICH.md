@@ -25,7 +25,15 @@
 | Bảo trì | Tốn thời gian khi dữ liệu lớn | Dễ sửa |
 | Phù hợp | Lô nhỏ | Hàng trăm nghìn người |
 
-Số đo thật của máy chạy: dùng chức năng 4 trong `main.py`. Kết quả thay đổi theo CPU và Python; không lấy số máy khác làm số đo của máy mình.
+Số tham khảo trong đề (ms):
+
+| n | Bản cũ | Bản mới |
+|---|---:|---:|
+| 500 | 4.9 | 0.04 |
+| 1.000 | 19.6 | 0.08 |
+| 2.000 | 78.8 | 0.17 |
+
+Máy thực tế có thể khác; chạy chức năng 4 để lấy số đo trên máy mình.
 
 ## 4. Timsort
 

@@ -8,17 +8,17 @@ SAMPLE_PLAYERS = [
 
 
 def make_players():
-    """Trả về bản sao danh sách mẫu."""
+    """Có sẵn. Trả về bản sao danh sách đăng ký mẫu."""
     return [p[:] for p in SAMPLE_PLAYERS]
 
 
 def make_big_players(n):
-    """Tạo danh sách giả lập, có nhiều người bằng điểm."""
+    """Có sẵn. Danh sách giả lập n người chơi, nhiều người bằng điểm."""
     return [[f"P{k:06d}", 1000 + (k * 7919) % 1500] for k in range(n)]
 
 
 def top_slow(players, k):
-    """Bản cũ, giữ nguyên."""
+    """Có sẵn. Bản cũ, KHÔNG sửa. List k người đứng đầu bảng xếp hạng (ít hơn k thì trả tất cả); không làm đổi players."""
     pool = players[:]
     result = []
     while pool and len(result) < k:
@@ -31,7 +31,7 @@ def top_slow(players, k):
 
 
 def rank_slow(players, name):
-    """Bản cũ, giữ nguyên."""
+    """Có sẵn. Bản cũ, KHÔNG sửa. Hạng (đếm từ 1) của người chơi có tên name hoặc None."""
     ranked = top_slow(players, len(players))
     for i, p in enumerate(ranked):
         if p[0].lower() == name.strip().lower():

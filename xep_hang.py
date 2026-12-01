@@ -48,7 +48,7 @@ def top_fast(players, k):
 
 def find_player(players, name):
     """Tìm người chơi, không phân biệt hoa thường."""
-    target = name.strip().casefold()
+    target = name.strip().lower()
     for player in players:
         if player[0].casefold() == target:
             return player

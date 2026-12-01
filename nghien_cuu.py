@@ -16,12 +16,12 @@ def make_data():
         b = rng.randrange(len(almost_sorted))
         almost_sorted[a], almost_sorted[b] = almost_sorted[b], almost_sorted[a]
 
-    return {
-        "Ngẫu nhiên": random_data,
-        "Đã xếp": sorted_data,
-        "Xếp ngược": reverse_data,
-        "Đảo 1% vị trí": almost_sorted,
-    }
+    return [
+        ("Ngẫu nhiên", random_data),
+        ("Đã xếp", sorted_data),
+        ("Xếp ngược", reverse_data),
+        ("Đảo 1% vị trí", almost_sorted),
+    ]
 
 
 def show_stability():
@@ -40,7 +40,7 @@ def show_stability():
 def main():
     datasets = make_data()
     print("Dữ liệu: 200.000 số")
-    for name, values in datasets.items():
+    for name, values in datasets:
         elapsed = timeit.timeit(lambda: sorted(values), number=3) / 3
         print(f"{name}: {elapsed * 1000:.2f} ms")
     show_stability()
